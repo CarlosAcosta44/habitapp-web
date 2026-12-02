@@ -1,0 +1,63 @@
+# ==============================================================================
+# Azure Pipelines — HabitApp Frontend Web (Next.js 16 · React 19 · Node.js 22 LTS)
+# Repositorio: HabitAppOrg/HabitApp/habitapp-web
+# ==============================================================================
+# Etapas:
+#   CI (develop y main): npm ci -> ESLint -> TypeScript tsc -> Jest + Cobertura -> Next.js Build
+#   (El despliegue productivo de habitapp-web se realiza automáticamente en Vercel Cloud).
+# ==============================================================================
+
+trigger:
+  branches:
+    include:
+      - develop
+      - main
+
+pr:
+  branches:
+    include:
+      - develop
+      - main
+
+variables:
+  NODE_VERSION: '22.x'
+
+stages:
+  - stage: CI_Web_Validate
+    displayName: 'CI — Lint, Typecheck, Pruebas Unitarias y Build Next.js'
+    jobs:
+      - job: ValidateAndBuildWeb
+        displayName: 'Validar y compilar habitapp-web'
+        pool:
+          vmImage: 'ubuntu-latest'
+        steps:
+          - task: NodeTool@0
+            displayName: 'Configurar Node.js $(NODE_VERSION)'
+            inputs:
+              versionSpec: '$(NODE_VERSION)'
+
+          - script: npm ci --ignore-scripts
+            displayName: 'Instalar dependencias (npm ci)'
+
+          - script: npm run lint
+            displayName: 'Análisis estático (ESLint)'
+
+          - script: npx --no-install tsc --noEmit
+            displayName: 'Verificación estricta de tipos (tsc --noEmit)'
+
+          - script: npm run test:cov
+            displayName: 'Ejecutar pruebas unitarias y cobertura (Jest — 48 tests)'
+
+          - script: npm run build
+            displayName: 'Compilar paquete de producción (next build)'
+            env:
+              NEXT_PUBLIC_API_URL: 'https://habitapp-api-hnbba0c8cqfvc2hj.chilecentral-01.azurewebsites.net/api/v1'
+
+          - task: PublishBuildArtifacts@1
+            displayName: 'Publicar reporte de cobertura Web'
+            condition: succeededOrFailed()
+            inputs:
+              PathtoPublish: 'coverage'
+              ArtifactName: 'habitapp-web-coverage'
+              publishLocation: 'Container'
+
