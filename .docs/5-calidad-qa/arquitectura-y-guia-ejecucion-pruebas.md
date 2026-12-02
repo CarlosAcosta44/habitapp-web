@@ -201,6 +201,9 @@ npm run test:integration
 # 4. PR-06: Pruebas de Sistema E2E Web y Accesibilidad en Playwright (3 suites -> 44/44 passed) + Abrir Reporte HTML
 npm run test:e2e
 xdg-open /home/kairos/Proyectos/habitapp-web/playwright-report/index.html
+
+# 4b. PR-06 (Modo Visual Interactivo en Playwright UI — abrir http://127.0.0.1:9323 en Chrome/Chromium)
+npx playwright test --ui-host=127.0.0.1 --ui-port=9323
 ```
 
 ---
