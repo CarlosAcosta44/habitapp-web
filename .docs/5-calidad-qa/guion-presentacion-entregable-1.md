@@ -4,123 +4,134 @@
 > 1. `PR-01` Plan Maestro de Pruebas
 > 2. `PR-02` Especificación de Casos de Prueba y Matriz de Trazabilidad
 > 3. `PR-07` Registro y Gestión de Defectos
-> 4. `PR-09` Informe de Cierre de Pruebas *(o soporte consolidado de resultados)*
-> 5. **Demostración en vivo** de la ejecución de las pruebas en los 3 repositorios.
+> 4. `PR-09` Informe de Cierre de Pruebas *(resumen consolidado)*
+> 5. **Demostración en vivo** de los **12 tipos de prueba / actividad** exigidos por la instructora.
 
 ---
 
-## Parte 1: Guion para Presentar los Documentos (1–2 párrafos por documento)
+## Parte 1: Guion para Presentar los 4 Documentos (1–2 párrafos por documento)
 
 ### 1. `PR-01` — Plan Maestro de Pruebas
-> **Ubicación:** `.docs/7-entregables-trimestre-vi/Cap_III_Pruebas/PR-01_Plan_Maestro_de_Pruebas.md`
+> **Ubicación:** `.docs/7-entregables-trimestre-vi/Cap_III_Pruebas/PR-01 Plan Maestro de Pruebas de Software.md`
 
 **Qué decir (memorizable):**
-> «Iniciamos con el **PR-01, Plan Maestro de Pruebas**, donde definimos la estrategia integral de aseguramiento de calidad para el ecosistema HabitApp: API en NestJS, aplicación web en Next.js y aplicación móvil en Flutter. En este documento establecimos el alcance funcional y no funcional, los niveles de prueba —unitarias, integración, sistema E2E, rendimiento y seguridad—, así como el entorno de ejecución, los roles responsables y los criterios de entrada y salida.
+> «Iniciamos con el **PR-01, Plan Maestro de Pruebas**, donde definimos la estrategia integral de aseguramiento de calidad para el ecosistema HabitApp: API en NestJS, aplicación web en Next.js y aplicación móvil en Flutter. En este documento establecimos el alcance funcional y no funcional, los niveles de prueba —unitarias, integración, seguridad, API, sistema E2E, carga, estrés y regresión—, los roles responsables y los criterios de entrada y salida.
 >
-> Todo el plan está alineado con el estándar **ISO/IEC 25010** y exige como criterio de liberación cero defectos críticos o bloqueantes, cobertura automatizada verificable y aprobación del Quality Gate de análisis estático antes de cualquier despliegue a producción.»
-
----
+> Todo el plan está alineado con el estándar **ISO/IEC 25010** y exige como criterio de liberación cero defectos críticos o bloqueantes, cobertura automatizada verificable y aprobación del Quality Gate antes de cualquier despliegue.»
 
 ### 2. `PR-02` — Especificación de Casos de Prueba y Matriz de Trazabilidad
-> **Ubicación:** `.docs/7-entregables-trimestre-vi/Cap_III_Pruebas/PR-02_Especificacion_de_Casos_de_Prueba_y_Trazabilidad.md`
+> **Ubicación:** `.docs/7-entregables-trimestre-vi/Cap_III_Pruebas/PR-02 Especificación de Casos de Prueba y Matriz de Trazabilidad.md`
 
 **Qué decir (memorizable):**
-> «Continuamos con el **PR-02, Especificación de Casos de Prueba y Matriz de Trazabilidad**. Aquí diseñamos cada caso de prueba aplicando técnicas de caja negra y caja blanca —como partición de equivalencia, valores límite y tablas de decisión— especificando precondiciones, datos de entrada, pasos exactos y resultados esperados.
+> «Continuamos con el **PR-02, Especificación de Casos de Prueba y Matriz de Trazabilidad**. Aquí diseñamos cada caso de prueba aplicando técnicas de caja negra y caja blanca —partición de equivalencia, valores límite y tablas de decisión— detallando precondiciones, entradas, pasos y resultados esperados.
 >
-> Además, cada caso de prueba cuenta con un identificador único trazado directamente contra las Historias de Usuario y requisitos del sistema, garantizando que los módulos críticos —autenticación, gestión de hábitos, cálculo de rachas, comunidad, entrenador y administración— tengan cobertura real y auditable.»
-
----
+> Cada caso cuenta con un identificador único trazado directamente contra las Historias de Usuario y requisitos del sistema, asegurando cobertura verificable en autenticación, hábitos, rachas, comunidad, entrenador y administración.»
 
 ### 3. `PR-07` — Registro y Gestión de Defectos
-> **Ubicación:** `.docs/7-entregables-trimestre-vi/Cap_III_Pruebas/PR-07_Registro_y_Gestion_de_Defectos.md`
+> **Ubicación:** `.docs/7-entregables-trimestre-vi/Cap_III_Pruebas/PR-07 Registro y Gestión de Defectos.md`
 
 **Qué decir (memorizable):**
-> «En el **PR-07, Registro y Gestión de Defectos**, documentamos el ciclo de vida completo de cada hallazgo detectado durante las pruebas: severidad, prioridad, evidencia de reproducción, causa raíz técnica y verificación de cierre.
+> «En el **PR-07, Registro y Gestión de Defectos**, documentamos el ciclo de vida de cada hallazgo encontrado durante las pruebas: severidad, evidencia, causa raíz técnica y validación de cierre.
 >
-> Entre las correcciones más relevantes registradas y cerradas se encuentran el refuerzo de Row Level Security (RLS) en las 34 tablas de Supabase, la corrección del cálculo de rachas activas para validar continuidad real de fechas, la sanitización de tipos nulos en reportes móviles y el aislamiento de estado de sesión al cambiar de cuenta. Todos los defectos críticos y mayores quedaron cerrados con prueba de regresión aprobada.»
+> Entre las correcciones más críticas cerradas destacan la habilitación de Row Level Security (RLS) en las 34 tablas de Supabase, la corrección del cálculo de rachas activas para validar continuidad real de fechas, la sanitización de tipos nulos en reportes móviles y la limpieza del estado de perfil al cambiar de cuenta.»
 
----
-
-### 4. `PR-09` — Informe de Cierre de Pruebas *(resumen ejecutivo de resultados)*
-> **Ubicación:** `.docs/7-entregables-trimestre-vi/Cap_III_Pruebas/PR-09_Informe_de_Cierre_de_Pruebas.md`
+### 4. `PR-09` — Informe de Cierre de Pruebas
+> **Ubicación:** `.docs/7-entregables-trimestre-vi/Cap_III_Pruebas/PR-09 Informe de Cierre de Pruebas.md`
 
 **Qué decir (memorizable):**
-> «Finalmente, el **PR-09, Informe de Cierre de Pruebas**, consolida las métricas finales de ejecución de todo el ciclo QA: el 100 % de las pruebas automatizadas planificadas pasaron sin fallos, el análisis estático reporta cero errores bloqueantes y la tasa de resolución de defectos críticos alcanzó el 100 %. Con base en estas evidencias, se emite el dictamen favorable para pasar a la demostración en vivo y posterior despliegue.»
+> «Por último, el **PR-09, Informe de Cierre de Pruebas**, consolida las métricas finales del ciclo QA: el 100 % de las pruebas automatizadas planificadas aprobaron sin fallos, el análisis estático reporta cero errores bloqueantes y la tasa de resolución de defectos críticos es del 100 %. Con esto damos paso a la demostración en vivo.»
 
 ---
 
-## Parte 2: Guion de Demostración en Vivo (Ejecución de Pruebas)
+## Parte 2: Guion de Demostración en Vivo (Los 12 Tipos de la Tabla)
 
-> **Orden recomendado en pantalla:** abrir 3 terminales (una en `habitapp-api`, una en `habitapp-web` y una en `habitapp-mobile`) y ejecutar en este orden.
-
-### 1. Pruebas Unitarias (210 pruebas automatizadas en los 3 repositorios)
-**Qué decir:**
-> «Primero vamos con las **pruebas unitarias**, que suman **210 casos automatizados** repartidos en los tres repositorios:
-> - **130 pruebas en el Backend (`habitapp-api`)**, ubicadas en `src/modules/**/services/*.spec.ts`, `src/modules/habits/repositories/records.repository.spec.ts` y `src/modules/coach/coach-qa.spec.ts` (9 suites en Jest). Aquí validamos reglas de negocio, cálculo de rachas, autenticación, entrenador, comunidad, notificaciones y administración.
-> - **48 pruebas en la Web (`habitapp-web`)**, ubicadas en `src/components/**/*.spec.tsx`, `src/hooks/useHabitForm.spec.ts` y `src/lib/date-utils.spec.ts` (5 suites en Jest + Testing Library), validando widgets del dashboard, formularios de hábitos, comunidad, reportes y panel admin.
-> - **32 pruebas en la App Móvil (`habitapp-mobile`)**, ubicadas en `test/widget_test.dart` y `test/features/**/*_test.dart` (5 suites en Flutter Test), validando onboarding, biometría, notificaciones locales, GPS on-device y progreso diario.»
-
-**Comandos en vivo:**
-```bash
-# 1. Backend (130 tests)
-cd /home/kairos/Proyectos/habitapp-api && npm test
-
-# 2. Frontend Web (48 tests)
-cd /home/kairos/Proyectos/habitapp-web && npm test
-
-# 3. Frontend Móvil (32 tests)
-cd /home/kairos/Proyectos/habitapp-mobile && flutter test
-```
+| # | Tipo de prueba / actividad | Herramienta en HabitApp | Estado |
+| :-: | :--- | :--- | :---: |
+| 1 | **Pruebas unitarias** | Jest (API + Web) y Flutter Test (Móvil) | ✅ Listo (210 tests) |
+| 2 | **Pruebas de integración** | Jest + Supertest (API) y Jest Integration (Web↔API) | ✅ Listo (4 suites) |
+| 3 | **Pruebas de seguridad** | Jest/Supertest (JWT + RBAC) + RLS Supabase (`curl`) | ✅ Listo |
+| 4 | **Verificación de disponibilidad** | Swagger UI (`/api/docs`) + `/api/v1/health` | ✅ Listo |
+| 5 | **Pruebas de API** | Postman Collection Runner (`habitapp-api.postman_collection.json`) | ✅ Listo |
+| 6 | **Pruebas de sistema (E2E)** | Playwright (`habitapp-web/tests/e2e/`) | ✅ Listo (12 tests) |
+| 7 | **Pruebas de carga** | Grafana k6 (`load-test-pr06.k6.js`) | ✅ Listo |
+| 8 | **Pruebas de estrés** | Grafana k6 (`stress-test-pr06.k6.js`) | ✅ Listo |
+| 9 | **Pruebas de regresión** | Ejecución completa de suites Jest + Playwright + Flutter | ✅ Listo |
+| 10 | **Cobertura de código** | Jest Coverage (`--coverage`) y `flutter test --coverage` | ✅ Listo |
+| 11 | **Análisis estático de código** | SonarQube Cloud + ESLint + TypeScript + Dart Analyze | ✅ Listo |
+| 12 | **Integración continua (CI)** | GitHub Actions + Azure Pipelines (`azure-pipelines.yml`) | ✅ Listo |
 
 ---
 
-### 2. Pruebas de Integración (Backend Supertest + Integración Web-API)
-**Qué decir:**
-> «Ahora pasamos a las **pruebas de integración**, donde verificamos la comunicación real entre controladores, guards JWT, repositorios y contrato HTTP:
-> - En `habitapp-api/test/` tenemos **3 suites E2E/Integración con Supertest** (`app.e2e-spec.ts`, `admin.e2e-spec.ts` y `coach.e2e-spec.ts`), que validan flujos completos de autenticación, protección por rol (`403 Forbidden` / `401 Unauthorized`) y endpoints de entrenador y administración.
-> - En `habitapp-web/tests/integration/web-api.integration.spec.ts` tenemos las pruebas de integración del cliente web contra la API.»
+### Guion hablado paso a paso (1 al 12)
 
-**Comandos en vivo:**
-```bash
-# Integración API (Supertest)
-cd /home/kairos/Proyectos/habitapp-api && npm run test:e2e
+1. **Pruebas unitarias (210 tests):**
+   > «Primero vamos con las **pruebas unitarias**: tenemos **210 pruebas automatizadas** repartidas en los 3 repositorios — **130 en `habitapp-api`** (`src/modules/**/*.spec.ts`, 9 suites en Jest), **48 en `habitapp-web`** (`src/**/*.spec.ts(x)`, 5 suites en Jest) y **32 en `habitapp-mobile`** (`test/**/*_test.dart`, 5 suites en Flutter Test).»
+   ```bash
+   cd /home/kairos/Proyectos/habitapp-api && npm test
+   cd /home/kairos/Proyectos/habitapp-web && npm test
+   cd /home/kairos/Proyectos/habitapp-mobile && flutter test
+   ```
 
-# Integración Web ↔ API
-cd /home/kairos/Proyectos/habitapp-web && npx jest --config tests/integration/jest-integration.config.cjs
-```
+2. **Pruebas de integración:**
+   > «Seguimos con las **pruebas de integración** con Jest y Supertest: en `habitapp-api/test/` tenemos `app.e2e-spec.ts`, `admin.e2e-spec.ts` y `coach.e2e-spec.ts`, y en `habitapp-web/tests/integration/web-api.integration.spec.ts` validamos el contrato entre Web y API.»
+   ```bash
+   cd /home/kairos/Proyectos/habitapp-api && npm run test:e2e
+   cd /home/kairos/Proyectos/habitapp-web && npx jest --config tests/integration/jest-integration.config.cjs
+   ```
 
----
+3. **Pruebas de seguridad:**
+   > «En **pruebas de seguridad**, las suites `admin.e2e-spec.ts` y `coach.e2e-spec.ts` validan rechazo de tokens inválidos (`401`) y control de acceso por rol RBAC (`403`), y a nivel de base de datos comprobamos que las **34 tablas de Supabase tienen RLS activo** bloqueando consultas anónimas.»
 
-### 3. Pruebas de Sistema / End-to-End (Playwright en navegador real)
-**Qué decir:**
-> «A continuación mostramos las **pruebas de sistema End-to-End (E2E)** con **Playwright**, ubicadas en `habitapp-web/tests/e2e/` (`login.spec.ts`, `habitos.spec.ts` y `perfil.spec.ts`). Son **12 escenarios completos** en Chromium que simulan a un usuario real haciendo login, creando hábitos, marcando check-ins, verificando la barra de progreso reactiva al 100 %, rachas y perfil.»
+4. **Verificación de disponibilidad:**
+   > «Para **verificación de disponibilidad**, abrimos **Swagger UI** en `http://localhost:4000/api/docs` y consultamos el endpoint `/api/v1/health` verificando respuesta `200 OK`.»
+   ```bash
+   curl -i http://localhost:4000/api/v1/health
+   ```
 
-**Comando en vivo (modo visual UI para que la instructora vea cada paso):**
-```bash
-cd /home/kairos/Proyectos/habitapp-web && npx playwright test --ui-host=127.0.0.1 --ui-port=9323
-# (O en consola directa: npx playwright test)
-```
+5. **Pruebas de API (Postman):**
+   > «Para **pruebas de API**, importamos en **Postman** nuestra colección `habitapp-api/test/postman/habitapp-api.postman_collection.json` y ejecutamos el **Collection Runner**, que valida automáticamente 7 endpoints con aserciones de status HTTP, tiempo de respuesta, JWT y RBAC.»
 
----
+6. **Pruebas de sistema (E2E):**
+   > «En **pruebas de sistema (E2E)** usamos **Playwright** en `habitapp-web/tests/e2e/` (`login.spec.ts`, `habitos.spec.ts`, `perfil.spec.ts`), con **12 flujos completos** ejecutados en navegador real.»
+   ```bash
+   cd /home/kairos/Proyectos/habitapp-web && npx playwright test --ui-host=127.0.0.1 --ui-port=9323
+   ```
 
-### 4. Pruebas de Rendimiento / Carga (k6)
-**Qué decir:**
-> «Para las **pruebas no funcionales de rendimiento y carga**, contamos con el script **k6** en `habitapp-api/test/performance/load-test-pr06.k6.js`, que simula usuarios concurrentes contra la API midiendo latencia p95 y tasa de error bajo carga.»
+7. **Pruebas de carga (k6):**
+   > «En **pruebas de carga** usamos **Grafana k6** con `habitapp-api/test/performance/load-test-pr06.k6.js`, simulando hasta 100 usuarios concurrentes con umbrales `p(95) < 800ms` y error `< 1 %`.»
+   ```bash
+   cd /home/kairos/Proyectos/habitapp-api && k6 run test/performance/load-test-pr06.k6.js
+   ```
 
-**Comando en vivo (con `habitapp-api` levantado en `localhost:4000`):**
-```bash
-cd /home/kairos/Proyectos/habitapp-api && k6 run test/performance/load-test-pr06.k6.js
-```
+8. **Pruebas de estrés (k6):**
+   > «Y para **pruebas de estrés**, ejecutamos `habitapp-api/test/performance/stress-test-pr06.k6.js` en Grafana k6, llevando el sistema por encima de la carga esperada (50 → 150 → 250 usuarios virtuales) para validar estabilidad y recuperación.»
+   ```bash
+   cd /home/kairos/Proyectos/habitapp-api && k6 run test/performance/stress-test-pr06.k6.js
+   ```
 
----
+9. **Pruebas de regresión (demostración rápida en vivo con 1 solo archivo — ~0.5 s):**
+   > «Las **pruebas de regresión** permiten detectar al instante cuando una modificación rompe funcionalidad que ya servía. Vamos a demostrarlo en vivo en `habitapp-web/src/lib/date-utils.ts`: primero ejecutamos solo ese archivo de prueba en verde, luego introducimos un error intencional quitando el `+ 1` en `date.getMonth() + 1` (línea 9), vemos cómo la prueba falla al instante atrapando el bug, y finalmente revertimos el cambio para confirmar que vuelve a pasar.»
+   ```bash
+   # 1. Ejecutar solo el archivo de prueba (en verde)
+   cd /home/kairos/Proyectos/habitapp-web && npx jest src/lib/date-utils.spec.ts
 
-### 5. Análisis Estático y Seguridad (ESLint, TypeScript, Flutter Analyze y RLS)
-**Qué decir:**
-> «Por último, demostramos el **análisis estático y controles de seguridad**: ejecutamos `eslint`, `tsc --noEmit` y `flutter analyze` con cero errores en los tres repositorios, y en base de datos tenemos **Row Level Security (RLS)** habilitado en las **34 de 34 tablas** de Supabase, impidiendo acceso no autorizado desde la clave pública (`HTTP 403 / 42501`).»
+   # 2. En src/lib/date-utils.ts (línea 9), quitar "+ 1" temporalmente y volver a correr:
+   npx jest src/lib/date-utils.spec.ts   # ← Falla inmediatamente (regresión detectada)
 
-**Comandos en vivo:**
-```bash
-cd /home/kairos/Proyectos/habitapp-api && npm run lint
-cd /home/kairos/Proyectos/habitapp-web && npx --no-install tsc --noEmit && npm run lint
-cd /home/kairos/Proyectos/habitapp-mobile && flutter analyze
-```
+   # 3. Revertir y verificar de nuevo en verde:
+   git checkout -- src/lib/date-utils.ts && npx jest src/lib/date-utils.spec.ts
+   ```
+
+10. **Cobertura de código:**
+    > «Para **cobertura de código**, mostramos el reporte nativo de Jest Coverage y Flutter Coverage que mide líneas, ramas y funciones cubiertas.»
+    ```bash
+    cd /home/kairos/Proyectos/habitapp-api && npm run test:cov
+    cd /home/kairos/Proyectos/habitapp-web && npm test -- --coverage
+    cd /home/kairos/Proyectos/habitapp-mobile && flutter test --coverage
+    ```
+
+11. **Análisis estático de código:**
+    > «En **análisis estático**, mostramos el dashboard de **SonarQube Cloud** (Quality Gate Passed) y ejecutamos en vivo `npm run lint` en API y Web y `flutter analyze` en Móvil, todos con cero errores.»
+
+12. **Integración continua (CI):**
+    > «Por último, en **Integración Continua (CI)** mostramos nuestros workflows automatizados en **GitHub Actions** (`.github/workflows/`) y **Azure Pipelines** (`azure-pipelines.yml` en los 3 repositorios), que ejecutan lint, build y tests automáticamente en cada push o Pull Request.»

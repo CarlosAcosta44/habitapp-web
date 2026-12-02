@@ -47,3 +47,4 @@ Este documento describe cómo poblar la base de datos de **HabitApp** (Supabase 
 1. **Rol Usuario:** Iniciar sesión → verificar 4 hábitos + racha viva + 1 reto en «Tus retos» → marcar un hábito → abrir **Progreso y Métricas** (gráficas + PDF) → ir a **Comunidad** (foros, retos y especialistas) → ir a **Ajustes** (ver entrenador vinculado y Políticas/Condiciones).
 2. **Rol Entrenador:** Abrir **Portal del Entrenador** → verificar alumno asignado → consultar su progreso → enviar recomendación → crear o asignar una rutina.
 3. **Rol Administrador:** Abrir **Panel de Administración** → revisar KPIs en **Resumen** → buscar/cambiar rol o estado en **Usuarios** → eliminar el *«Hilo de prueba para moderación QA»* en **Moderación**.
+
