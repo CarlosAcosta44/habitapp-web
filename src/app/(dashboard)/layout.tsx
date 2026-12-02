@@ -1,4 +1,5 @@
 import { requireUserStrict } from '@/lib/auth/require-user'
+import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import { Sidebar } from '@/components/layout/Sidebar'
 import { MobileNav } from '@/components/layout/MobileNav'
@@ -9,6 +10,10 @@ import type { User } from '@/domain/user.types'
 
 async function getCurrentUser(): Promise<User> {
   const user = await requireUserStrict()
+
+  if (!user.genero || !user.fechanacimiento) {
+    redirect('/completar-perfil')
+  }
 
   const finalRole = user.nombrerol || 'Usuario'
   const roleUpper = finalRole.toUpperCase()

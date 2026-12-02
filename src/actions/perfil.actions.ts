@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { z } from "zod";
 import { UsuarioService } from "@/services/usuario.service";
 import { requireUserStrict as requireUser } from "@/lib/auth/require-user";
@@ -60,6 +61,44 @@ export async function updatePerfilBasicoAction(
   revalidatePath("/", "layout");
 
   return { success: true, message: "¡Perfil actualizado correctamente! ✅" };
+}
+
+const CompleteProfileSchema = z.object({
+  genero: z.string().trim().min(1, "Selecciona tu género").max(30),
+  fechanacimiento: z.string().trim().min(1, "Selecciona tu fecha de nacimiento"),
+});
+
+export async function completeProfileAction(
+  _prevState: PerfilActionState | null,
+  formData: FormData
+): Promise<PerfilActionState> {
+  const user = await requireUser();
+  const validation = CompleteProfileSchema.safeParse({
+    genero: formData.get("genero"),
+    fechanacimiento: formData.get("fechanacimiento"),
+  });
+
+  if (!validation.success) {
+    return {
+      success: false,
+      message: "Por favor completa tu género y fecha de nacimiento.",
+      errors: validation.error.flatten().fieldErrors,
+    };
+  }
+
+  const result = await perfilService.updateProfile({
+    nombre: user.nombre || "Usuario",
+    apellido: user.apellido || "",
+    genero: validation.data.genero,
+    fechanacimiento: validation.data.fechanacimiento,
+  });
+
+  if (!result.success) {
+    return { success: false, message: result.error };
+  }
+
+  revalidatePath("/", "layout");
+  redirect("/habitos");
 }
 
 export async function updateAvatarAction(
