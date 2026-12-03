@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { loginWithGoogleAction } from '@/actions/auth.actions'
+import { loginWithGoogleAction, linkGoogleAccountAction } from '@/actions/auth.actions'
 
 interface GoogleCredentialResponse {
   credential?: string
@@ -36,24 +36,58 @@ declare global {
 }
 
 interface GoogleSignInButtonProps {
-  mode?: 'signin' | 'signup'
+  mode?: 'signin' | 'signup' | 'link'
+  theme?: 'outline' | 'filled_blue' | 'filled_black'
+  width?: number
   onError?: (message: string) => void
+  onLinked?: () => void
 }
 
 const GSI_SCRIPT_ID = 'google-identity-services-script'
 
+function resolveButtonText(mode: 'signin' | 'signup' | 'link'): 'signup_with' | 'continue_with' {
+  return mode === 'signup' ? 'signup_with' : 'continue_with'
+}
+
 export function GoogleSignInButton({
   mode = 'signin',
+  theme = 'filled_black',
+  width = 340,
   onError,
+  onLinked,
 }: Readonly<GoogleSignInButtonProps>) {
   const buttonContainerRef = useRef<HTMLDivElement>(null)
   const [submitting, setSubmitting] = useState(false)
+  const [gsiReady, setGsiReady] = useState(false)
   const clientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID
 
   useEffect(() => {
     if (!clientId || !buttonContainerRef.current) return
 
     let cancelled = false
+
+    const handleCredential = async (response: GoogleCredentialResponse) => {
+      if (!response.credential) {
+        onError?.('Google no devolvió un token de identidad válido.')
+        return
+      }
+      setSubmitting(true)
+      if (mode === 'link') {
+        const result = await linkGoogleAccountAction(response.credential)
+        setSubmitting(false)
+        if (result?.error) {
+          onError?.(result.error)
+        } else {
+          onLinked?.()
+        }
+        return
+      }
+      const result = await loginWithGoogleAction(response.credential)
+      if (result?.error) {
+        onError?.(result.error)
+        setSubmitting(false)
+      }
+    }
 
     const renderGoogleButton = () => {
       if (cancelled || !buttonContainerRef.current) return
@@ -62,29 +96,19 @@ export function GoogleSignInButton({
 
       googleId.initialize({
         client_id: clientId,
-        callback: async (response: GoogleCredentialResponse) => {
-          if (!response.credential) {
-            onError?.('Google no devolvió un token de identidad válido.')
-            return
-          }
-          setSubmitting(true)
-          const result = await loginWithGoogleAction(response.credential)
-          if (result?.error) {
-            onError?.(result.error)
-            setSubmitting(false)
-          }
-        },
+        callback: handleCredential,
       })
 
       buttonContainerRef.current.innerHTML = ''
       googleId.renderButton(buttonContainerRef.current, {
-        theme: 'filled_black',
+        theme,
         size: 'large',
         shape: 'pill',
-        text: mode === 'signup' ? 'signup_with' : 'continue_with',
-        width: 340,
+        text: resolveButtonText(mode),
+        width,
         locale: 'es',
       })
+      setGsiReady(true)
     }
 
     if (window.google?.accounts?.id) {
@@ -105,11 +129,19 @@ export function GoogleSignInButton({
     }
 
     script.addEventListener('load', renderGoogleButton)
+    const pollInterval = globalThis.setInterval(() => {
+      if (window.google?.accounts?.id) {
+        globalThis.clearInterval(pollInterval)
+        renderGoogleButton()
+      }
+    }, 250)
+
     return () => {
       cancelled = true
+      globalThis.clearInterval(pollInterval)
       script?.removeEventListener('load', renderGoogleButton)
     }
-  }, [clientId, mode, onError])
+  }, [clientId, mode, theme, width, onError, onLinked])
 
   if (!clientId) {
     return (
@@ -117,7 +149,7 @@ export function GoogleSignInButton({
         type="button"
         onClick={() =>
           onError?.(
-            'Configura NEXT_PUBLIC_GOOGLE_CLIENT_ID en .env para habilitar el acceso con Google.',
+            'Configura NEXT_PUBLIC_GOOGLE_CLIENT_ID para habilitar el acceso con Google.',
           )
         }
         className="w-full flex items-center justify-center py-3 bg-[#1e2536] hover:bg-slate-700 transition-colors rounded-[1rem] text-slate-300 gap-3 font-medium"
@@ -132,14 +164,20 @@ export function GoogleSignInButton({
 
   return (
     <div className="w-full flex flex-col items-center">
+      {!gsiReady && (
+        <div className="w-full flex items-center justify-center py-3 bg-[#1e2536] rounded-full text-slate-300 text-sm font-medium animate-pulse">
+          Cargando botón de Google...
+        </div>
+      )}
       <div
         ref={buttonContainerRef}
         className={`w-full flex justify-center min-h-[44px] ${submitting ? 'opacity-60 pointer-events-none' : ''}`}
       />
       {submitting && (
-        <p className="text-xs text-slate-400 mt-2">Verificando cuenta de Google...</p>
+        <p className="text-xs text-slate-400 mt-2">
+          {mode === 'link' ? 'Vinculando cuenta de Google...' : 'Verificando cuenta de Google...'}
+        </p>
       )}
     </div>
   )
 }
-

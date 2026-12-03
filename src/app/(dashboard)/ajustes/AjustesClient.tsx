@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState, useEffect } from "react";
 import { logoutAction } from "@/actions/auth.actions";
 import { unlinkMyTrainerAction } from "@/actions/coach.actions";
+import { GoogleSignInButton } from "@/components/auth/GoogleSignInButton";
 import type { MyTrainerInfo, MyAssignedRoutine } from "@/services/coach.service";
 import {
   Sparkles,
@@ -62,6 +63,7 @@ export function AjustesClient({
   const [copiedLink, setCopiedLink] = useState(false);
   const [trainers, setTrainers] = useState<MyTrainerInfo[]>(initialTrainers);
   const [unlinkingId, setUnlinkingId] = useState<string | null>(null);
+  const [googleLinkMsg, setGoogleLinkMsg] = useState<{ type: "success" | "error"; text: string } | null>(null);
 
   const handleUnlinkTrainer = async (identrenador: string, name: string) => {
     if (!confirm(`¿Deseas desvincularte del entrenador ${name}?`)) return;
@@ -730,7 +732,49 @@ export function AjustesClient({
             )}
           </div>
 
-          {/* 3. Botón de Cerrar Sesión */}
+          {/* 3. Cuentas Vinculadas (Google) */}
+          <div className="flex flex-col gap-3">
+            <h3 className="text-base font-bold text-slate-900 dark:text-white px-1">
+              Cuentas Vinculadas
+            </h3>
+            <article className="bg-white dark:bg-[#111827] rounded-3xl p-5 shadow-xs border border-slate-200/80 dark:border-slate-800 flex flex-col gap-3">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                    Google
+                  </h4>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                    Vincula tu cuenta de Google para iniciar sesión con un solo clic en Web y Móvil.
+                  </p>
+                </div>
+              </div>
+              {googleLinkMsg && (
+                <div
+                  className={`rounded-xl px-3.5 py-2 text-xs font-medium ${
+                    googleLinkMsg.type === "success"
+                      ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20"
+                      : "bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20"
+                  }`}
+                >
+                  {googleLinkMsg.text}
+                </div>
+              )}
+              <GoogleSignInButton
+                mode="link"
+                theme={themeMode === "dark" ? "filled_black" : "outline"}
+                width={300}
+                onLinked={() =>
+                  setGoogleLinkMsg({
+                    type: "success",
+                    text: "¡Cuenta de Google vinculada correctamente!",
+                  })
+                }
+                onError={(msg) => setGoogleLinkMsg({ type: "error", text: msg })}
+              />
+            </article>
+          </div>
+
+          {/* 4. Botón de Cerrar Sesión */}
           <div className="pt-1">
             <form action={logoutAction}>
               <button
