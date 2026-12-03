@@ -103,6 +103,29 @@ export async function loginAction(formData: FormData) {
   redirect('/habitos')
 }
 
+export async function loginWithGoogleAction(idToken: string): Promise<{ error?: string }> {
+  if (!idToken) {
+    return { error: 'No se recibió un token válido de Google.' }
+  }
+
+  const result = await authService.loginWithGoogle(idToken)
+  if (!result.success) {
+    return { error: result.error || 'No se pudo iniciar sesión con Google.' }
+  }
+
+  const { access_token, refresh_token, user } = result.data
+  if (access_token) {
+    await setSessionCookies({
+      accessToken: access_token,
+      refreshToken: refresh_token,
+      roleId: user?.idrol,
+    })
+  }
+
+  revalidatePath('/', 'layout')
+  redirect('/habitos')
+}
+
 const RegisterSchema = z.object({
   email:              z.string().email('Correo inválido'),
   password:           z.string().min(6, 'La contraseña debe tener al menos 6 caracteres'),

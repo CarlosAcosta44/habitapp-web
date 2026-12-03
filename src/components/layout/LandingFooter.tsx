@@ -15,8 +15,6 @@ export function LandingFooter() {
             <Link href="/legal/privacy" className="hover:text-white transition-colors">Política de Privacidad</Link>
             <Link href="/legal/terms" className="hover:text-white transition-colors">Términos de Servicio</Link>
             <Link href="/login" className="hover:text-white transition-colors">Google Login</Link>
-            <Link href="/login" className="hover:text-white transition-colors">Apple Login</Link>
-            <Link href="/login" className="hover:text-white transition-colors">Facebook Login</Link>
           </div>
 
           <p className="text-[10px] font-bold text-slate-600 uppercase tracking-widest text-center md:text-right">
