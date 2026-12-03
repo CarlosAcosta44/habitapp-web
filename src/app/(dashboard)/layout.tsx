@@ -1,4 +1,5 @@
 import { requireUserStrict } from '@/lib/auth/require-user'
+import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import { Sidebar } from '@/components/layout/Sidebar'
 import { MobileNav } from '@/components/layout/MobileNav'
@@ -10,14 +11,18 @@ import type { User } from '@/domain/user.types'
 async function getCurrentUser(): Promise<User> {
   const user = await requireUserStrict()
 
+  if (!user.genero || !user.fechanacimiento) {
+    redirect('/completar-perfil')
+  }
+
   const finalRole = user.nombrerol || 'Usuario'
   const roleUpper = finalRole.toUpperCase()
-  const normalizedRole =
-    roleUpper === 'ADMINISTRADOR' || roleUpper === 'ADMIN'
-      ? 'admin'
-      : roleUpper === 'ENTRENADOR' || roleUpper === 'TRAINER'
-      ? 'entrenador'
-      : 'user'
+  let normalizedRole = 'user'
+  if (roleUpper === 'ADMINISTRADOR' || roleUpper === 'ADMIN') {
+    normalizedRole = 'admin'
+  } else if (roleUpper === 'ENTRENADOR' || roleUpper === 'TRAINER') {
+    normalizedRole = 'entrenador'
+  }
 
   const domainUser: User = {
     id: user.id,
@@ -38,9 +43,9 @@ async function getCurrentUser(): Promise<User> {
 
 export default async function DashboardLayout({
   children,
-}: {
+}: Readonly<{
   children: React.ReactNode
-}) {
+}>) {
   const user = await getCurrentUser()
 
   const avatarUrl = user.fotoperfil ?? user.avatar_url

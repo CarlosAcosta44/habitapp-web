@@ -22,6 +22,11 @@ export class AuthService {
     return authRepository.post<AuthSessionResponse>('/auth/login', credentials);
   }
 
+  // ─── Login / Registro con Google OAuth ──────────────────────────────────────
+  async loginWithGoogle(idToken: string): Promise<Result<AuthSessionResponse>> {
+    return authRepository.post<AuthSessionResponse>('/auth/google', { idToken });
+  }
+
   // ─── Registro ───────────────────────────────────────────────────────────────
   async register(payload: {
     email: string;

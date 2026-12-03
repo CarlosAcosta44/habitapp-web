@@ -15,7 +15,6 @@ import {
   clearSessionCookies,
 } from '@/lib/auth/session-cookies'
 import { AuthService }      from '@/services/auth.service'
-import { HabitoService }    from '@/services/habito.service'
 
 const authService = new AuthService()
 import {
@@ -60,23 +59,22 @@ async function crearHabitosOnboarding(presetIds: string[], token: string): Promi
 
     const hoy = new Date().toISOString().split('T')[0]
 
-    for (const id of validIds) {
-      const preset = ONBOARDING_HABIT_PRESETS.find(p => p.id === id)
-      if (!preset) continue
+    const createTasks = validIds
+      .map((id) => ONBOARDING_HABIT_PRESETS.find((p) => p.id === id))
+      .filter((preset): preset is NonNullable<typeof preset> => Boolean(preset && categoriaPorNombre.get(preset.categoria)))
+      .map((preset) =>
+        apiClient.post('/habitos', {
+          nombre:       preset.nombre,
+          descripcion:  `Hábito inicial — ${preset.categoria}`,
+          fechaInicio:  hoy,
+          puntos:       preset.puntos,
+          idCategoria:  categoriaPorNombre.get(preset.categoria),
+          metaDiaria:   1,
+          unidadMedida: 'vez',
+        }, { headers: customHeaders })
+      )
 
-      const idCategoria = categoriaPorNombre.get(preset.categoria)
-      if (!idCategoria) continue
-
-      await apiClient.post('/habitos', {
-        nombre:       preset.nombre,
-        descripcion:  `Hábito inicial — ${preset.categoria}`,
-        fechaInicio:  hoy,
-        puntos:       preset.puntos,
-        idCategoria,
-        metaDiaria:   1,
-        unidadMedida: 'vez',
-      }, { headers: customHeaders })
-    }
+    await Promise.all(createTasks)
   } catch (error) {
     console.warn('[Onboarding] Error al crear hábitos iniciales:', error)
   }
@@ -90,6 +88,29 @@ export async function loginAction(formData: FormData) {
 
   if (!result.success) {
     return { error: result.error || 'Correo o contraseña inválidos.' }
+  }
+
+  const { access_token, refresh_token, user } = result.data
+  if (access_token) {
+    await setSessionCookies({
+      accessToken: access_token,
+      refreshToken: refresh_token,
+      roleId: user?.idrol,
+    })
+  }
+
+  revalidatePath('/', 'layout')
+  redirect('/habitos')
+}
+
+export async function loginWithGoogleAction(idToken: string): Promise<{ error?: string }> {
+  if (!idToken) {
+    return { error: 'No se recibió un token válido de Google.' }
+  }
+
+  const result = await authService.loginWithGoogle(idToken)
+  if (!result.success) {
+    return { error: result.error || 'No se pudo iniciar sesión con Google.' }
   }
 
   const { access_token, refresh_token, user } = result.data
@@ -121,8 +142,9 @@ export async function registerAction(
   _prev: RegisterActionState | null,
   formData: FormData
 ): Promise<RegisterActionState> {
+  const rawHabitPresets = formData.get('habit_presets_json')
   const habitIdsRaw = parseHabitPresetIds(
-    String(formData.get('habit_presets_json') ?? '[]')
+    typeof rawHabitPresets === 'string' ? rawHabitPresets : '[]'
   )
 
   const parsed = RegisterSchema.safeParse({
@@ -213,5 +235,5 @@ export async function updatePasswordAction(formData: FormData): Promise<{ error?
     return { error: result.error || 'No fue posible actualizar la contraseña.' }
   }
 
-  redirect('/login')
+  redirect('/login?message=Contrase%C3%B1a+actualizada+exitosamente.+Inicia+sesi%C3%B3n+con+tu+nueva+clave.')
 }
