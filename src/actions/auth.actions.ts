@@ -126,6 +126,22 @@ export async function loginWithGoogleAction(idToken: string): Promise<{ error?: 
   redirect('/habitos')
 }
 
+export async function linkGoogleAccountAction(
+  idToken: string
+): Promise<{ success?: boolean; error?: string }> {
+  if (!idToken) {
+    return { error: 'No se recibió un token de Google válido.' }
+  }
+
+  const res = await authService.loginWithGoogle(idToken)
+  if (!res.success) {
+    return { error: res.error || 'No se pudo vincular la cuenta de Google.' }
+  }
+
+  revalidatePath('/ajustes')
+  return { success: true }
+}
+
 const RegisterSchema = z.object({
   email:              z.string().email('Correo inválido'),
   password:           z.string().min(6, 'La contraseña debe tener al menos 6 caracteres'),
