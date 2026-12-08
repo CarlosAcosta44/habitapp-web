@@ -546,13 +546,12 @@ function SecuritySection() {
         </div>
 
         {devNotice && (
-          <div
-            role="status"
+          <output
             className="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/50 text-amber-700 dark:text-amber-300 text-xs font-semibold flex items-center gap-2"
           >
             <Info className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>{devNotice}</span>
-          </div>
+          </output>
         )}
       </div>
     </section>

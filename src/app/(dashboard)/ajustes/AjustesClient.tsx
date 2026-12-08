@@ -613,12 +613,11 @@ export function AjustesClient({
               </div>
 
               {privacyNotice && (
-                <div
-                  role="status"
-                  className="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/50 text-amber-700 dark:text-amber-300 text-xs font-semibold"
+                <output
+                  className="block p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/50 text-amber-700 dark:text-amber-300 text-xs font-semibold"
                 >
                   ⚠️ {privacyNotice}
-                </div>
+                </output>
               )}
             </article>
           </div>
