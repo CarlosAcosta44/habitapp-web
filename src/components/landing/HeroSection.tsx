@@ -3,7 +3,9 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, QrCode, Smartphone, Bell, Medal } from "lucide-react";
+import { ArrowRight, ExternalLink, Smartphone, Bell, Medal } from "lucide-react";
+
+const MOBILE_GITHUB_URL = "https://github.com/CarlosAcosta44/habitapp-mobile";
 
 export function HeroSection({ isAuthenticated = false }: Readonly<{ isAuthenticated?: boolean }>) {
   return (
@@ -38,14 +40,16 @@ export function HeroSection({ isAuthenticated = false }: Readonly<{ isAuthentica
 
           {/* Botones */}
           <div className="flex flex-col sm:flex-row gap-4 pt-2">
-            <Link
-              href="/download"
+            <a
+              href={MOBILE_GITHUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="group relative flex items-center justify-center gap-2 px-8 py-4 bg-[#7a60ff] text-white font-semibold rounded-full transition-all hover:bg-[#6c52f0] hover:scale-[1.02] shadow-lg shadow-indigo-500/20"
             >
               <Smartphone className="w-5 h-5" />
               Descargar para Android
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </Link>
+            </a>
             
             <Link
               href={isAuthenticated ? "/habitos" : "/register"}
@@ -56,25 +60,36 @@ export function HeroSection({ isAuthenticated = false }: Readonly<{ isAuthentica
             </Link>
           </div>
 
-          {/* Caja del Código QR */}
-          <div className="flex flex-col sm:flex-row items-center gap-6 p-4 rounded-2xl bg-white/[0.03] border border-white/5 backdrop-blur-sm max-w-xl mt-4">
-            <div className="flex items-center justify-center bg-white p-2 rounded-xl">
-               <QrCode className="w-14 h-14 text-black" strokeWidth={1.5} />
+          {/* Caja del Código QR escaneable y enlace a GitHub */}
+          <a
+            href={MOBILE_GITHUB_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex flex-col sm:flex-row items-center gap-6 p-4 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-indigo-400/40 hover:bg-white/[0.06] backdrop-blur-sm max-w-xl mt-4 transition-all"
+          >
+            <div className="flex items-center justify-center bg-white p-2 rounded-xl shrink-0 shadow-sm">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/qr-habitapp-mobile.svg"
+                alt="Código QR hacia el repositorio GitHub de habitapp-mobile"
+                className="w-16 h-16 object-contain"
+              />
             </div>
-            <div className="flex-1 space-y-1">
-              <div className="flex items-center gap-2 text-[#b096f5] font-semibold text-sm">
+            <div className="flex-1 space-y-1 text-center sm:text-left">
+              <div className="flex items-center justify-center sm:justify-start gap-2 text-[#b096f5] font-semibold text-sm group-hover:text-white transition-colors">
                 <Smartphone className="w-4 h-4" />
-                Abrir enlace de descarga
+                <span>Abrir repositorio y APK en GitHub</span>
+                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
               </div>
               <p className="text-sm text-slate-400 leading-snug">
-                Escanea el código para abrir el enlace de descarga en tu dispositivo.
+                Escanea el QR o haz clic para ir a <span className="text-slate-200 font-medium">habitapp-mobile</span> en GitHub y descargar la app.
               </p>
             </div>
-            <div className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-xs font-semibold text-slate-300 h-fit">
+            <div className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-lg bg-white/5 border border-white/10 group-hover:border-indigo-400/40 text-xs font-semibold text-slate-300 h-fit shrink-0">
               <Smartphone className="w-4 h-4" />
               Android
             </div>
-          </div>
+          </a>
 
           {/* O únete con (Social) */}
           <div className="flex items-center gap-6 pt-6">

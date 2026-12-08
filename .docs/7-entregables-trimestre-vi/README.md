@@ -56,6 +56,7 @@ Esta tabla mapea cada uno de los **6 entregables oficiales de la sustentación d
 ├── Cap_V_Transicion/                          <-- Capítulo V: Transición y Operación (TR-01 a TR-04 + Imágenes)
 │   ├── TR-01 Plan de Respaldo y Recuperacion.md         (Entregable 2 — Plan de Respaldo)
 │   ├── TR-02 Plan de Migracion.md                       (Entregable 2 — Plan de Migración)
+│   ├── TR-02_Anexo_Ejecucion_Migracion_PostgreSQL.md  (Anexo Entregable 2 — Ejecución real PostgreSQL)
 │   ├── TR-03_Plan_de_Capacitacion.md                    (Entregable 2 — Plan de Capacitación)
 │   ├── TR-04_Informe_de_Ejecucion_de_la_Capacitacion.md (Anexo Entregable 2 — Ejecución Capacitación)
 │   └── imagenes/

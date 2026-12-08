@@ -138,7 +138,9 @@ function ProfileHeaderCard({
           </h2>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 text-xs font-bold border border-amber-200/80 dark:border-amber-800/40">
             <Flame className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 fill-amber-500" aria-hidden="true" />
-            <span>{racha} días de racha activa</span>
+            <span>
+              {racha} {racha === 1 ? "día" : "días"} de racha activa
+            </span>
           </div>
         </div>
         <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
@@ -318,8 +320,7 @@ function SecuritySection() {
   const [newPasswordVal, setNewPasswordVal] = useState("");
   const [confirmPasswordVal, setConfirmPasswordVal] = useState("");
 
-  const [twoFactorEnabled, setTwoFactorEnabled] = useState(true);
-  const [bioLockEnabled, setBioLockEnabled] = useState(false);
+  const [devNotice, setDevNotice] = useState<string | null>(null);
 
   const [passState, setPassState] = useState<{ success?: string; error?: string } | null>(null);
   const [isSavingPass, setIsSavingPass] = useState(false);
@@ -351,11 +352,16 @@ function SecuritySection() {
       setIsSavingPass(false);
       if (res.error) {
         setPassState({ error: res.error });
-      } else {
-        setPassState({ success: "Contraseña actualizada exitosamente." });
+      } else if (res.formErrors) {
+        const firstErr = Object.values(res.formErrors).flat()[0];
+        setPassState({ error: firstErr || "Revisa los campos de contraseña." });
+      } else if (res.success) {
+        setPassState({ success: res.success });
         setCurrPasswordVal("");
         setNewPasswordVal("");
         setConfirmPasswordVal("");
+      } else {
+        setPassState({ error: "No se pudo actualizar la contraseña." });
       }
     } catch {
       setIsSavingPass(false);
@@ -506,53 +512,47 @@ function SecuritySection() {
         )}
       </div>
 
-      {/* Security Switches con labels accesibles */}
-      <div className="flex flex-col gap-4 divide-y divide-slate-100 dark:divide-slate-800">
-        {/* 2FA Switch */}
-        <div className="flex items-center justify-between pt-2">
-          <div className="flex flex-col gap-0.5">
-            <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
-              Autenticación en dos pasos (2FA)
-            </span>
+      {/* Autenticación en dos pasos (2FA) — bloqueada (en desarrollo) */}
+      <div className="flex flex-col gap-3 border-t border-slate-100 dark:border-slate-800 pt-4">
+        <div className="flex items-center justify-between">
+          <div className="flex flex-col gap-0.5 pr-3">
+            <div className="flex items-center gap-2">
+              <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
+                Autenticación en dos pasos (2FA)
+              </span>
+              <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">
+                En desarrollo
+              </span>
+            </div>
             <span className="text-xs text-slate-500 dark:text-slate-400">
-              Añade un código adicional vía SMS o App de autenticación al iniciar sesión.
+              Añade un código adicional mediante aplicación de autenticación al iniciar sesión.
             </span>
           </div>
-          <label className="relative inline-flex items-center cursor-pointer ml-4 shrink-0">
-            <span className="sr-only">Activar autenticación en dos pasos (2FA)</span>
-            <input
-              type="checkbox"
-              aria-label="Activar autenticación en dos pasos (2FA)"
-              checked={twoFactorEnabled}
-              onChange={(e) => setTwoFactorEnabled(e.target.checked)}
-              className="sr-only peer"
-            />
-            <div className="w-12 h-7 bg-slate-200 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-6 after:w-6 after:transition-all after:shadow-xs peer-checked:bg-blue-600" />
-          </label>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={false}
+            aria-disabled="true"
+            aria-label="Autenticación en dos pasos (2FA) — funcionalidad en desarrollo"
+            onClick={() =>
+              setDevNotice(
+                "Funcionalidad en desarrollo: la autenticación en dos pasos (2FA) estará disponible en una próxima actualización."
+              )
+            }
+            className="relative inline-flex items-center w-12 h-7 rounded-full bg-slate-200 dark:bg-slate-700/80 opacity-60 cursor-not-allowed shrink-0 ml-4 transition-colors"
+          >
+            <span className="inline-block w-6 h-6 translate-x-[2px] rounded-full bg-white shadow-xs" />
+          </button>
         </div>
 
-        {/* Biometric Switch */}
-        <div className="flex items-center justify-between pt-4">
-          <div className="flex flex-col gap-0.5">
-            <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
-              Bloqueo biométrico rápido
-            </span>
-            <span className="text-xs text-slate-500 dark:text-slate-400">
-              Permite autorizar cambios confidenciales usando Touch ID o Face ID en dispositivos compatibles.
-            </span>
-          </div>
-          <label className="relative inline-flex items-center cursor-pointer ml-4 shrink-0">
-            <span className="sr-only">Activar bloqueo biométrico rápido</span>
-            <input
-              type="checkbox"
-              aria-label="Activar bloqueo biométrico rápido"
-              checked={bioLockEnabled}
-              onChange={(e) => setBioLockEnabled(e.target.checked)}
-              className="sr-only peer"
-            />
-            <div className="w-12 h-7 bg-slate-200 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-6 after:w-6 after:transition-all after:shadow-xs peer-checked:bg-blue-600" />
-          </label>
-        </div>
+        {devNotice && (
+          <output
+            className="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/50 text-amber-700 dark:text-amber-300 text-xs font-semibold flex items-center gap-2"
+          >
+            <Info className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>{devNotice}</span>
+          </output>
+        )}
       </div>
     </section>
   );
@@ -561,7 +561,7 @@ function SecuritySection() {
 /* ─────────────────────────────────────────────────────────────
    4. Componente Principal: EditProfileForm
 ───────────────────────────────────────────────────────────── */
-export function EditProfileForm({ profile, email, racha = 24 }: Readonly<EditProfileFormProps>) {
+export function EditProfileForm({ profile, email, racha = 0 }: Readonly<EditProfileFormProps>) {
   const router = useRouter();
   const [state, formAction, isPending] = useActionState(updatePerfilBasicoAction, null);
 
