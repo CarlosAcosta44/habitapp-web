@@ -18,7 +18,7 @@ export function LandingFooter() {
           </div>
 
           <p className="text-[10px] font-bold text-slate-600 uppercase tracking-widest text-center md:text-right">
-            © 2024 HabitApp. Una opción de estilo de vida premium.
+            © 2026 HabitApp. Una opción de estilo de vida premium.
           </p>
         </div>
       </div>
