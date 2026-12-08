@@ -1,4 +1,5 @@
 import { requireUserStrict as requireUser } from "@/lib/auth/require-user";
+import { ReportesService } from "@/services/reportes.service";
 import { EditProfileForm } from "@/components/perfil/EditProfileForm";
 import Link from "next/link";
 import { ArrowLeft, ChevronRight } from "lucide-react";
@@ -10,6 +11,8 @@ export const metadata = {
 
 export default async function EditarPerfilPage() {
   const user = await requireUser();
+  const reportesService = new ReportesService();
+  const reportesRes = await reportesService.getEstadisticas(user.id, "month");
 
   const profile = {
     nombre: user.nombre || "",
@@ -20,7 +23,9 @@ export default async function EditarPerfilPage() {
     fechanacimiento: (user as any).fechanacimiento || null,
   };
 
-  const racha = (user as any).rachaActual ?? 24;
+  const racha = reportesRes?.success && reportesRes.data
+    ? reportesRes.data.racha_actual ?? 0
+    : (user as any).rachaActual ?? 0;
 
   return (
     <div className="flex flex-col w-full max-w-4xl mx-auto space-y-7 pb-16">
@@ -61,7 +66,7 @@ export default async function EditarPerfilPage() {
       <EditProfileForm
         profile={profile}
         email={user.email}
-        racha={racha > 0 ? racha : 24}
+        racha={racha}
       />
     </div>
   );

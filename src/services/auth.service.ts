@@ -60,4 +60,15 @@ export class AuthService {
   async updatePassword(token: string, newPassword: string): Promise<Result<void>> {
     return authRepository.put<void>('/auth/update-password', { token, newPassword });
   }
+
+  // ─── Cambiar Contraseña (Usuario Autenticado) ───────────────────────────────
+  async changePassword(
+    newPassword: string,
+    currentPassword?: string
+  ): Promise<Result<{ message: string }>> {
+    return authRepository.put<{ message: string }>('/auth/change-password', {
+      newPassword,
+      ...(currentPassword ? { currentPassword } : {}),
+    });
+  }
 }
