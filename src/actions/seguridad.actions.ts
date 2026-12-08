@@ -16,6 +16,7 @@ import { z }              from "zod";
 import { revalidatePath } from "next/cache";
 
 import { UsuarioService } from "@/services/usuario.service";
+import { AuthService }    from "@/services/auth.service";
 
 // ─── Tipo de retorno estándar ─────────────────────────────────────────────────
 export type ActionState = {
@@ -35,6 +36,7 @@ const UpdateEmailSchema = z.object({
 });
 
 const UpdatePasswordSchema = z.object({
+  currentPassword: z.string().optional(),
   newPassword:     z.string().min(6, "La nueva contraseña debe tener al menos 6 caracteres"),
   confirmPassword: z.string().min(1, "Confirma la nueva contraseña"),
 }).refine((data) => data.newPassword === data.confirmPassword, {
@@ -43,6 +45,7 @@ const UpdatePasswordSchema = z.object({
 });
 
 const service = new UsuarioService();
+const authService = new AuthService();
 
 // ─── updateNameAction ─────────────────────────────────────────────────────────
 /**
@@ -106,14 +109,20 @@ export async function updateEmailAction(
 // ─── updatePasswordAction ─────────────────────────────────────────────────────
 /**
  * Actualiza la contraseña del usuario autenticado vía NestJS Custom Auth.
- * (Actualmente en migración)
+ * Llama a PUT /api/v1/auth/change-password.
  */
 export async function updatePasswordAction(
   _prev: ActionState | null,
   formData: FormData
 ): Promise<ActionState> {
-  await Promise.resolve();
+  const currentPasswordRaw = formData.get("currentPassword");
+  const currentPassword =
+    typeof currentPasswordRaw === "string" && currentPasswordRaw.trim().length > 0
+      ? currentPasswordRaw
+      : undefined;
+
   const parsed = UpdatePasswordSchema.safeParse({
+    currentPassword,
     newPassword:     formData.get("newPassword"),
     confirmPassword: formData.get("confirmPassword"),
   });
@@ -122,6 +131,14 @@ export async function updatePasswordAction(
     return { formErrors: parsed.error.flatten().fieldErrors };
   }
 
-  // Pendiente de migración de cambio de contraseña autenticado en NestJS
-  return { error: "El cambio de contraseña está en migración hacia el nuevo sistema Custom Auth." };
+  const result = await authService.changePassword(
+    parsed.data.newPassword,
+    parsed.data.currentPassword
+  );
+
+  if (!result.success) {
+    return { error: result.error || "No se pudo actualizar la contraseña." };
+  }
+
+  return { success: "¡Contraseña actualizada exitosamente!" };
 }

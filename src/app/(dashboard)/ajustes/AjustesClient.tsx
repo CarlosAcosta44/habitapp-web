@@ -58,8 +58,7 @@ export function AjustesClient({
   const [themeMode, setThemeMode] = useState<"light" | "dark" | "system">("light");
   const [notificationsEnabled, setNotificationsEnabled] = useState(true);
   const [selectedSound, setSelectedSound] = useState<"campanas" | "naturaleza" | "silencio">("campanas");
-  const [healthSync, setHealthSync] = useState(true);
-  const [privateCommunity, setPrivateCommunity] = useState(false);
+  const [privacyNotice, setPrivacyNotice] = useState<string | null>(null);
   const [copiedLink, setCopiedLink] = useState(false);
   const [trainers, setTrainers] = useState<MyTrainerInfo[]>(initialTrainers);
   const [unlinkingId, setUnlinkingId] = useState<string | null>(null);
@@ -534,66 +533,93 @@ export function AjustesClient({
             </div>
 
             <article className="bg-white dark:bg-[#111827] rounded-3xl p-5 shadow-xs border border-slate-200/80 dark:border-slate-800 flex flex-col gap-4">
-              {/* Health Integration */}
+              {/* Health Integration (Desactivado / En desarrollo) */}
               <div className="flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3.5 min-w-0">
                   <div className="w-10 h-10 rounded-2xl bg-rose-50 dark:bg-rose-950/40 flex items-center justify-center text-rose-600 dark:text-rose-400 shrink-0 border border-rose-100 dark:border-rose-900/40">
                     <Heart className="w-5 h-5 fill-rose-500" aria-hidden="true" />
                   </div>
                   <div className="flex flex-col min-w-0">
-                    <h4 className="text-sm font-bold text-slate-900 dark:text-white truncate">
-                      Apple Health / Google Fit
-                    </h4>
+                    <div className="flex items-center gap-2">
+                      <h4 className="text-sm font-bold text-slate-900 dark:text-white truncate">
+                        Apple Health / Google Fit
+                      </h4>
+                      <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 shrink-0">
+                        En desarrollo
+                      </span>
+                    </div>
                     <div className="flex items-center gap-1.5 mt-0.5">
-                      <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                      <span className="w-2 h-2 rounded-full bg-slate-400" />
                       <span className="text-xs text-slate-500 dark:text-slate-400">
-                        {healthSync ? "Conectado • Pasos y sueño sincronizados" : "Desconectado"}
+                        Desactivado • Funcionalidad en desarrollo
                       </span>
                     </div>
                   </div>
                 </div>
-                <label className="relative inline-flex items-center cursor-pointer shrink-0">
-                  <span className="sr-only">Sincronizar Apple Health o Google Fit</span>
-                  <input
-                    type="checkbox"
-                    aria-label="Sincronizar Apple Health o Google Fit"
-                    checked={healthSync}
-                    onChange={(e) => setHealthSync(e.target.checked)}
-                    className="sr-only peer"
-                  />
-                  <div className="w-12 h-7 bg-slate-200 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-6 after:w-6 after:transition-all after:shadow-xs peer-checked:bg-blue-600" />
-                </label>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={false}
+                  aria-disabled="true"
+                  aria-label="Sincronizar Apple Health o Google Fit"
+                  onClick={() =>
+                    setPrivacyNotice(
+                      "Funcionalidad en desarrollo: la sincronización con Apple Health / Google Fit estará disponible próximamente."
+                    )
+                  }
+                  className="relative inline-flex items-center w-12 h-7 rounded-full bg-slate-200 dark:bg-slate-700 opacity-60 cursor-not-allowed shrink-0 transition-colors"
+                >
+                  <span className="inline-block w-6 h-6 translate-x-[2px] rounded-full bg-white shadow-xs" />
+                </button>
               </div>
 
               <div className="h-px bg-slate-100 dark:bg-slate-800" />
 
-              {/* Private Mode in Community */}
+              {/* Private Mode in Community (Desactivado / En desarrollo) */}
               <div className="flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3.5 min-w-0">
                   <div className="w-10 h-10 rounded-2xl bg-blue-50 dark:bg-blue-900/30 flex items-center justify-center text-blue-600 dark:text-blue-400 shrink-0 border border-blue-100 dark:border-blue-800/40">
                     <EyeOff className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <div className="flex flex-col min-w-0">
-                    <h4 className="text-sm font-bold text-slate-900 dark:text-white truncate">
-                      Modo Privado en Comunidad
-                    </h4>
+                    <div className="flex items-center gap-2">
+                      <h4 className="text-sm font-bold text-slate-900 dark:text-white truncate">
+                        Modo Privado en Comunidad
+                      </h4>
+                      <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 shrink-0">
+                        En desarrollo
+                      </span>
+                    </div>
                     <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                       Compartir hábitos y logros en foros de forma anónima
                     </p>
                   </div>
                 </div>
-                <label className="relative inline-flex items-center cursor-pointer shrink-0">
-                  <span className="sr-only">Modo Privado en Comunidad</span>
-                  <input
-                    type="checkbox"
-                    aria-label="Modo Privado en Comunidad"
-                    checked={privateCommunity}
-                    onChange={(e) => setPrivateCommunity(e.target.checked)}
-                    className="sr-only peer"
-                  />
-                  <div className="w-12 h-7 bg-slate-200 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-6 after:w-6 after:transition-all after:shadow-xs peer-checked:bg-blue-600" />
-                </label>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={false}
+                  aria-disabled="true"
+                  aria-label="Modo Privado en Comunidad"
+                  onClick={() =>
+                    setPrivacyNotice(
+                      "Funcionalidad en desarrollo: el Modo Privado en Comunidad estará disponible próximamente."
+                    )
+                  }
+                  className="relative inline-flex items-center w-12 h-7 rounded-full bg-slate-200 dark:bg-slate-700 opacity-60 cursor-not-allowed shrink-0 transition-colors"
+                >
+                  <span className="inline-block w-6 h-6 translate-x-[2px] rounded-full bg-white shadow-xs" />
+                </button>
               </div>
+
+              {privacyNotice && (
+                <div
+                  role="status"
+                  className="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/50 text-amber-700 dark:text-amber-300 text-xs font-semibold"
+                >
+                  ⚠️ {privacyNotice}
+                </div>
+              )}
             </article>
           </div>
 

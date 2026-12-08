@@ -245,6 +245,16 @@ export function SeguridadForm({ initialName, initialLastName, initialEmail }: Re
               )}
 
               <div className="space-y-4">
+                <div className="space-y-2">
+                  <label htmlFor="currentPassword" className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Contraseña Actual</label>
+                  <input
+                    type="password"
+                    id="currentPassword"
+                    name="currentPassword"
+                    placeholder="Tu contraseña actual (déjala vacía si iniciaste solo con Google)"
+                    className="w-full bg-slate-50 dark:bg-[#1a2332] text-sm text-slate-900 dark:text-white rounded-xl px-4 py-3 border border-slate-200 dark:border-slate-800 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-colors"
+                  />
+                </div>
 
                 <div className="space-y-2">
                   <label htmlFor="newPassword" className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Nueva Contraseña</label>
